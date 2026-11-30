@@ -59,7 +59,7 @@ python3 evals/run.py --report evals/results/<파일>.jsonl
 
 요청마다 `claude -p`를 해당 레포 폴더에서 실행해 첫 도구 호출만 읽고 끊는다. 첫 호출이 Skill 이 아니면 스킬을 안 쓴 것으로 본다.
 첫 도구의 입력(Bash 명령, Read 파일 경로 등, 200자까지, 홈 경로는 `~`)을 `first_input`으로 남겨 스킬 대신 무엇을 하려 했는지 본다.
-esports 세 레포는 이 레포와 같은 폴더에 나란히 있어야 한다 (다르면 `--root` 또는 `ESPORTS_ROOT`).
+video 세 레포(video-analyzer · video-api · video-ui)는 이 레포와 같은 폴더에 나란히 있어야 한다 (다르면 `--root` 또는 `ESPORTS_ROOT`).
 
 `--post http://localhost:8002` 를 주면 실행 기록을 video-api 로 보내고, video-ui 의 `/skills/` 화면에서 볼 수 있다.
 

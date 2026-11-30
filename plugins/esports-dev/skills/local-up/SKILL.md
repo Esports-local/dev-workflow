@@ -1,6 +1,6 @@
 ---
 name: local-up
-description: esports 세 레포(video-ui · video-api · video-analyzer)와 MinIO 를 docker compose 로 한 번에 띄우고 /health 로 확인한다. 끄기 · 다시 띄우기 · 로그 보기 · 상태 확인도 여기서 한다. esports 레포에서 "로컬에서 띄워 줘", "서버 켜 줘", "api 띄워 줘", "화면 확인하게 올려 줘", "다 꺼 줘", "analyzer 로그 보여 줘" 처럼 로컬 개발 서버를 올리거나 내릴 때 사용한다. 분석 작업이 실패 · 멈춘 원인을 찾는 데는 쓰지 않는다.
+description: video 세 레포(video-ui · video-api · video-analyzer)와 MinIO 를 docker compose 로 한 번에 띄우고 /health 로 확인한다. 끄기 · 다시 띄우기 · 로그 보기 · 상태 확인도 여기서 한다. video 레포에서 "로컬에서 띄워 줘", "서버 켜 줘", "api 띄워 줘", "화면 확인하게 올려 줘", "다 꺼 줘", "analyzer 로그 보여 줘" 처럼 로컬 개발 서버를 올리거나 내릴 때 사용한다. 분석 작업이 실패 · 멈춘 원인을 찾는 데는 쓰지 않는다.
 ---
 
 # local-up — ui · api · analyzer · MinIO 한 번에 띄우기
@@ -31,8 +31,9 @@ description: esports 세 레포(video-ui · video-api · video-analyzer)와 MinI
 
 ## 알아 둘 것
 
-- 코드는 볼륨으로 붙어 있어 고치면 자동으로 다시 읽는다. `requirements.txt`나 Dockerfile 을 바꿨을 때만 다시 빌드한다 (`up`이 `--build`로 한다).
-- `video-analyzer/.env`가 없으면 번역(`GEMINI_API_KEY`)만 안 된다. 나머지는 뜬다.
+- 코드는 볼륨으로 붙어 있다. api · ui 는 고치면 자동으로 다시 읽는다. **analyzer 서버(uvicorn)는 자동으로 다시 읽지 않는다**: 분석 작업(`/jobs`)은 매번 새 프로세스라 바로 반영되지만, 서버가 직접 쓰는 코드(`api/`, 숏폼 렌더 `pipeline/shorts/render.py`, 장르 정의 `pipeline/genres.py`)를 고쳤으면 `docker compose restart analyzer`. `requirements.txt`나 Dockerfile 을 바꿨을 때만 다시 빌드한다 (`up`이 `--build`로 한다).
+- `video-analyzer/.env`의 `GEMINI_API_KEY`가 없으면 LLM 기능(LoL 추천 장면 순위·제목, 드라마 추천 장면 highlights, 모음 요청 글 해석)만 안 된다. 드라마 작품·출연진(TMDB)은 `video-api/.env`의 `TMDB_ACCESS_TOKEN`·`TMDB_API_KEY`(compose 가 analyzer 에 넘김). 나머지는 뜬다.
+- 숏폼 mp4 는 MinIO 버킷 `vod`(`video-api/.env`의 `S3_BUCKET`)의 `shorts/<key>.mp4`.
 - 분석할 영상 폴더는 `video-api/.env`의 `VIDEOS_DIR`이다 (analyzer 컨테이너 `/data`).
 - analyzer 컨테이너를 다시 띄우면 진행 중이던 분석 작업 기록이 사라진다. 분석 중이면 `restart` 전에 사용자에게 확인한다.
 
