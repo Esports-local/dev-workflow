@@ -11,7 +11,7 @@
 
     python3 evals/run.py --report evals/results/<파일>.jsonl --post http://localhost:8002   # 기록을 api 로 보냄
 
---post 를 주면 실행이 끝날 때마다 esports-api 의 POST /skills/evals 로 보낸다 (묶음 이름 = 결과 파일 이름).
+--post 를 주면 실행이 끝날 때마다 video-api 의 POST /skills/evals 로 보낸다 (묶음 이름 = 결과 파일 이름).
 사용 한도에 걸리면 남은 실행을 건너뛰고 멈춘다. 한도가 풀린 뒤 --resume 으로 이어서 돌린다.
 
 결과는 evals/results/<시각>-<모델>.jsonl 에 실행 한 번당 한 줄로 쌓인다.
@@ -253,7 +253,7 @@ def main():
     parser.add_argument("--out", type=Path, help="결과 파일 (기본 evals/results/<시각>-<모델>.jsonl)")
     parser.add_argument("--report", type=Path, help="이 결과 파일을 집계만 한다")
     parser.add_argument("--post", metavar="API", default=os.environ.get("ESPORTS_API"),
-                        help="esports-api 주소 (예: http://localhost:8002). 주면 실행 기록을 보낸다")
+                        help="video-api 주소 (예: http://localhost:8002). 주면 실행 기록을 보낸다")
     parser.add_argument("--resume", type=Path, help="이 결과 파일에서 실패했거나 안 돈 실행만 이어서 돌린다")
     parser.add_argument("--replace", action="store_true",
                         help="--resume 파일에서 이번에 돌릴 요청의 옛 실행을 지우고 새로 잰다 (고친 뒤 다시 재기)")

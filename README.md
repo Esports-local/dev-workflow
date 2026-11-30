@@ -1,6 +1,6 @@
 # dev-workflow
 
-Esports-local 조직(`esports-analyzer` · `esports-api` · `esports-ui`)의 Claude Code 플러그인과, 그 스킬의 선택 정확도를 평가 · 개선하는 도구.
+Esports-local 조직(`video-analyzer` · `video-api` · `video-ui`)의 Claude Code 플러그인과, 그 스킬의 선택 정확도를 평가 · 개선하는 도구.
 
 ## 설치
 
@@ -61,7 +61,7 @@ python3 evals/run.py --report evals/results/<파일>.jsonl
 첫 도구의 입력(Bash 명령, Read 파일 경로 등, 200자까지, 홈 경로는 `~`)을 `first_input`으로 남겨 스킬 대신 무엇을 하려 했는지 본다.
 esports 세 레포는 이 레포와 같은 폴더에 나란히 있어야 한다 (다르면 `--root` 또는 `ESPORTS_ROOT`).
 
-`--post http://localhost:8002` 를 주면 실행 기록을 esports-api 로 보내고, esports-ui 의 `/skills/` 화면에서 볼 수 있다.
+`--post http://localhost:8002` 를 주면 실행 기록을 video-api 로 보내고, video-ui 의 `/skills/` 화면에서 볼 수 있다.
 
 ## 화면에서 평가 실행
 
@@ -99,7 +99,7 @@ python3 evals/worker.py --sync # 평가 없이 테스트 요청만 맞춤
 
 - 남기는 것: 스킬 이름, 부른 레포 폴더 이름, 성공 여부, 걸린 시간, 토큰 수, 도구 호출·오류 수, 시각. 요청 문장과 대화 내용은 남기지 않는다
 - 성공 = 스킬을 부른 턴이 끝까지 감. 실패 = 끝나기 전에 끊기고 새 요청이 들어옴
-- 항상 `~/.claude/esports-dev/usage.jsonl` 에 먼저 적고, esports-api 가 켜져 있으면 안 보낸 줄을 `POST /skills/usage` 로 보낸다 (주소는 `ESPORTS_API`, 기본 `http://localhost:8002`)
+- 항상 `~/.claude/esports-dev/usage.jsonl` 에 먼저 적고, video-api 가 켜져 있으면 안 보낸 줄을 `POST /skills/usage` 로 보낸다 (주소는 `ESPORTS_API`, 기본 `http://localhost:8002`)
 - 선택 평가가 띄운 세션은 기록하지 않는다
 
 ## 설명 자동 개선

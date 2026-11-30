@@ -1,6 +1,6 @@
 ---
 name: add-stage
-description: esports-analyzer 파이프라인에 분석 단계를 새로 만들거나 예정 단계(evaluate 등)를 구현한다 — pipeline/<영역>/<단계>.py 의 run · DEFAULT_PARAMS, schema.py 결과 모델, stages.py 등록, 그리고 그 결과를 api(domain/common/outputs.py)와 ui(단계 이름표 · 원본 JSON 탭)에 잇는다. "드라마 얼굴 찾기 단계 추가", "등장인물(TMDB) 맞추기 단계 만들자", "evaluate 단계 구현해 줘", "새 분석 단계 만들자" 처럼 파이프라인 단계 자체를 만들 때 사용한다. HTTP 엔드포인트 추가는 add-endpoint, 로컬 실행은 local-up.
+description: video-analyzer 파이프라인에 분석 단계를 새로 만들거나 예정 단계(evaluate 등)를 구현한다 — pipeline/<영역>/<단계>.py 의 run · DEFAULT_PARAMS, schema.py 결과 모델, stages.py 등록, 그리고 그 결과를 api(domain/common/outputs.py)와 ui(단계 이름표 · 원본 JSON 탭)에 잇는다. "드라마 얼굴 찾기 단계 추가", "등장인물(TMDB) 맞추기 단계 만들자", "evaluate 단계 구현해 줘", "새 분석 단계 만들자" 처럼 파이프라인 단계 자체를 만들 때 사용한다. HTTP 엔드포인트 추가는 add-endpoint, 로컬 실행은 local-up.
 ---
 
 # add-stage — 파이프라인 단계 추가
@@ -21,8 +21,8 @@ description: esports-analyzer 파이프라인에 분석 단계를 새로 만들�
    ```
    docker compose exec analyzer python -m pipeline /data/<영상 파일> --only <단계>
    ```
-6. **api 에 잇기 (`esports-api`).** `domain/common/outputs.py`의 `STAGES`에 있어야 결과가 DB 에 저장된다. 결과를 가공해서 주는 엔드포인트가 필요하면 add-endpoint 로 만든다.
-7. **ui 에 잇기 (`esports-ui`).** `web/views.py`의 `STAGE_LABELS`(단계 한글 이름), 원본 JSON 탭에 보이려면 `JSON_STAGES`, 영상 추가 · 재실행 화면에서 고를 수 있게 하려면 `RUN_STAGES`.
+6. **api 에 잇기 (`video-api`).** `domain/common/outputs.py`의 `STAGES`에 있어야 결과가 DB 에 저장된다. 결과를 가공해서 주는 엔드포인트가 필요하면 add-endpoint 로 만든다.
+7. **ui 에 잇기 (`video-ui`).** `web/views.py`의 `STAGE_LABELS`(단계 한글 이름), 원본 JSON 탭에 보이려면 `JSON_STAGES`, 영상 추가 · 재실행 화면에서 고를 수 있게 하려면 `RUN_STAGES`.
 8. **문서.** PLAN 4장 단계 표, analyzer `CLAUDE.md` 구조, CHECKLIST 는 docs-sync 로 맞춘다.
 
 ## 알아 둘 것

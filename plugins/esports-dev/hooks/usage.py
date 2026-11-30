@@ -7,7 +7,7 @@
 - Stop: 그 턴이 끝나면 걸린 시간과 토큰을 채워 "성공"으로 닫는다
 - UserPromptSubmit: 닫히지 않은 기록이 있는데 새 요청이 오면 (중간에 끊긴 것) "실패"로 닫는다
 
-기록은 항상 ~/.claude/esports-dev/usage.jsonl 에 먼저 적고, esports-api 가 켜져 있으면 안 보낸 줄을 모아
+기록은 항상 ~/.claude/esports-dev/usage.jsonl 에 먼저 적고, video-api 가 켜져 있으면 안 보낸 줄을 모아
 POST /skills/usage 로 보낸다 (주소는 ESPORTS_API, 기본 http://localhost:8002). 같은 id 를 다시 보내면 api 가 덮어쓴다.
 훅이 실패해도 Claude Code 작업을 막지 않도록 항상 0 으로 끝난다.
 """

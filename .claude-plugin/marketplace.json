@@ -4,7 +4,7 @@
     "name": "Esports-local"
   },
   "metadata": {
-    "description": "Esports-local(esports-analyzer · esports-api · esports-ui) Claude Code 플러그인"
+    "description": "Esports-local(video-analyzer · video-api · video-ui) Claude Code 플러그인"
   },
   "plugins": [
     {

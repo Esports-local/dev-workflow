@@ -1,17 +1,17 @@
 ---
 name: import-game
-description: analyzer 분석 결과 폴더(경기 정보 header 포함)를 esports-api DB 에 넣는다 — 경기 정보가 없으면 analyzer header 단계(op.gg 번호 · 세트)를 먼저 돌리고, 관리 명령 import_outputs(결과 폴더 이름, --match · --set · --lang · --title). "이 경기 등록해 줘", "op.gg 32706 가져와", "분석 결과를 api 에 넣어 줘", "CLI 로 돌린 결과가 화면에 안 보여" 처럼 경기나 세트 영상을 DB 에 등록할 때 사용한다. 분석 자체를 돌리는 데는 쓰지 않는다.
+description: analyzer 분석 결과 폴더(경기 정보 header 포함)를 video-api DB 에 넣는다 — 경기 정보가 없으면 analyzer header 단계(op.gg 번호 · 세트)를 먼저 돌리고, 관리 명령 import_outputs(결과 폴더 이름, --match · --set · --lang · --title). "이 경기 등록해 줘", "op.gg 32706 가져와", "분석 결과를 api 에 넣어 줘", "CLI 로 돌린 결과가 화면에 안 보여" 처럼 경기나 세트 영상을 DB 에 등록할 때 사용한다. 분석 자체를 돌리는 데는 쓰지 않는다.
 ---
 
 # import-game — 세트 영상과 경기 정보 등록
 
 api 는 op.gg 를 부르지 않는다. 경기 정보(header)는 analyzer 가 만들고, api 는 결과 폴더를 그대로 저장한다. compose 가 떠 있어야 한다 (안 떠 있으면 local-up).
 
-명령은 `esports-api` 폴더에서 실행한다.
+명령은 `video-api` 폴더에서 실행한다.
 
 ## 순서
 
-1. **결과 폴더 확인.** `../esports-analyzer/outputs/<이름>/work/`에 단계 결과(`header.json`, `preprocess.json`, `roi_ocr.json`, `asr.json` …)가 있는지 본다. 이름은 영상 파일 이름에서 확장자를 뺀 것이다. 분석 결과가 없으면 analyzer 로 먼저 분석한다 (실행 방법은 analyzer `CLAUDE.md`).
+1. **결과 폴더 확인.** `../video-analyzer/outputs/<이름>/work/`에 단계 결과(`header.json`, `preprocess.json`, `roi_ocr.json`, `asr.json` …)가 있는지 본다. 이름은 영상 파일 이름에서 확장자를 뺀 것이다. 분석 결과가 없으면 analyzer 로 먼저 분석한다 (실행 방법은 analyzer `CLAUDE.md`).
 2. **경기 정보(header)가 없으면 만든다.** op.gg 경기 번호와 세트로 analyzer `header` 단계만 돌린다 (영상은 읽지 않아 1~2초).
    ```
    docker compose exec analyzer python -m pipeline /data/<영상 파일> --only header --set header.match=32706 --set header.set=2
