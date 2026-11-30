@@ -28,6 +28,7 @@ description: video 세 레포(video-ui · video-api · video-analyzer)와 MinIO 
 - `bash $S restart` 다시 띄움
 - `bash $S logs [서비스]` 로그 따라보기 (`api` · `ui` · `analyzer` · `minio`)
 - `bash $S ps` 상태
+- `bash $S worker` 평가 실행기(dev-workflow `evals/worker.py`)만 다시 켬. 화면(`/skills/`)에서 맡긴 평가가 안 돌면 먼저 이것 (실행기가 옛 코드로 떠 있을 수 있음)
 
 ## 알아 둘 것
 

@@ -67,7 +67,7 @@ video 세 레포(video-analyzer · video-api · video-ui)는 이 레포와 같�
 
 `/skills/` 화면의 "평가 실행"은 요청만 등록한다. api 는 Docker 안이라 `claude` 를 실행할 수 없어서(로그인과 레포가 맥에 있다), 맥의 실행기가 가져가 돌린다.
 
-- `dev.sh up`이 실행기를 백그라운드로 같이 켜고 `dev.sh down`이 끈다 (로그 `dev.sh logs worker`)
+- `dev.sh up`이 실행기를 백그라운드로 같이 켜고 `dev.sh down`이 끈다 (로그 `dev.sh logs worker`). 실행기가 떠 있어도 켠 뒤 `worker.py`가 바뀌었으면 `up`이 다시 켠다. 실행기만 다시 켜기: `dev.sh worker`
 - 실행기는 화면의 **평가 실행 허용**을 켜야 요청을 가져간다. 기본은 꺼짐 (구독 한도를 쓰는 실행의 안전장치)
 - 화면에 실행기 연결 상태(30초 안에 소식이 있었는가)가 보인다
 
