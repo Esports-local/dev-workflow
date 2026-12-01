@@ -17,7 +17,7 @@ description: video 레포에 HTTP 엔드포인트를 새로 만들거나 요청 
 1. **스펙 확인.** ui → api 호출이면 스펙 시트에 그 번호가 있는지 확인한다. 시트에 없거나 시트와 다르게 만들어야 하면 **먼저 사용자에게 확인**한다. 스펙 내용을 `CLAUDE.md`에 복사하지 않는다.
 2. **api (`video-api`).** 도메인별 폴더: 장르 공통은 `domain/common/`(영상·분석·대사·컷·숏폼), LoL 은 `domain/esport/lol/`, 드라마는 `domain/drama/`.
    - 그 도메인의 `views.py`(또는 `domain/common/games/views.py`, 숏폼은 `domain/common/shorts_views.py`)에 뷰를, 같은 도메인의 `urls.py`에 경로를 추가한다 (`config/urls.py`는 include 만). 장르마다 다르게 답해야 하면 뷰에서 `v.genre`로 나눈다.
-   - 모델은 그 도메인 `models.py`. 장르 정의(단계 목록)는 `domain/common/genres.py` 한 곳.
+   - 모델은 그 도메인 `models.py`. 장르 정의(단계 목록)는 analyzer `pipeline/genres.py` 한 곳 (api `domain/common/genres.py`는 analyzer `GET /genres`를 받아 쓴다).
    - analyzer 결과는 **`Video.results`(= analyzer.json 통째로)만** 읽고, 읽기는 `domain/common/bundle.py`(`header`·`lines`·`cuts`)로 한다. work/*.json 을 직접 읽지 않는다. 필요한 값이 analyzer.json 에 없으면 analyzer 쪽 묶음(`pipeline/game/bundle.py` · `pipeline/drama/bundle.py`)에 칸을 더하고 그 장르 `SCHEMA_VERSION` 뒷자리를 올린다 (이름 변경·삭제면 앞자리 + api `bundle.SUPPORTED`).
    - GET / POST 만 쓴다. 에러는 `core/exceptions.py`의 `ApiError` · `get_or_404`로 `{"error": "메시지"}` 형식.
    - `@extend_schema(tags=[...], summary="<스펙 번호>. <설명>")`를 붙인다.

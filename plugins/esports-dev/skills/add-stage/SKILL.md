@@ -19,7 +19,7 @@ description: video-analyzer 파이프라인에 분석 단계를 새로 만들거
 4. **등록.**
    - `pipeline/stages.py`의 `STAGES`와 `IMPLEMENTED`(단계 이름 → 모듈 경로)
    - `pipeline/genres.py`의 그 장르 `stages` (장르마다 모듈을 바꾸면 `modules`, 기본 설정은 `defaults`, 요청 context 에서 오는 설정은 `stage_params`)
-   - api `domain/common/genres.py`의 그 장르 `stages` · `runnable` · `default` (2번 단계 목록, 8·9번 단계 검사, ui 영상 올리기·다시 실행 칸이 이것을 쓴다)
+   - api 는 고치지 않는다: analyzer `GET /genres`로 받아 쓴다 (2번 단계 목록, 8·9번 단계 검사, ui 영상 올리기·다시 실행 칸). analyzer 를 `docker compose restart analyzer` 하면 api 가 10분 안에 새 목록을 받는다
    - analyzer 서버는 코드를 자동으로 다시 읽지 않는다: `docker compose restart analyzer` 해야 `/jobs`가 새 단계를 받는다
 5. **실행 확인.** 짧은 영상으로 그 단계만 돌린다.
    ```
