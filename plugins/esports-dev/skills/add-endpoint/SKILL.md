@@ -9,8 +9,8 @@ description: video 레포에 HTTP 엔드포인트를 새로 만들거나 요청 
 
 | 구간 | 스펙 기준 |
 |---|---|
-| ui → api | 구글 스펙 시트 `spec_sheet_lol` (링크는 `video-analyzer/docs/PLAN.md` 6장) |
-| api → analyzer | `video-analyzer/api/<엔드포인트>/schemas.py` + PLAN 6장 |
+| ui → api | 구글 스펙 시트 `spec_sheet_lol` (https://docs.google.com/spreadsheets/d/1ktzJNw1eFwdPfRUiwNkzmhVgz8ZyxqiYMk721m9E6C8) |
+| api → analyzer | `video-analyzer/api/<엔드포인트>/schemas.py` |
 
 ## 순서
 
@@ -28,9 +28,9 @@ description: video 레포에 HTTP 엔드포인트를 새로 만들거나 요청 
    ```
    analyzer.json 모양의 테스트 데이터는 `tests/bundles.py`(`lol(...)` · `drama(...)`)로 만든다. 모델을 바꿨으면 `docker compose exec api python manage.py makemigrations` 후 마이그레이션 파일도 같이 커밋한다.
 4. **ui (`video-ui`).** 호출 함수는 `web/api_client.py`에만 추가한다 (docstring 에 `GET /경로`). 뷰는 `web/views.py`, 템플릿은 `web/templates/web/`. ui 에 목업 JSON 을 두지 않는다.
-5. **analyzer 스펙이 바뀌는 경우.** `video-analyzer/api/<엔드포인트>/schemas.py`(요청 · 응답 모양)와 `views.py`를 고치고, 새 엔드포인트면 `app/main.py`에 router 를 추가한다. 그리고 **같은 작업에서** `video-api/domain/common/games/analyzer.py`의 호출과 PLAN 6장을 맞춘다. analyzer 서버 코드를 고쳤으면 `docker compose restart analyzer` (자동으로 다시 읽지 않음).
+5. **analyzer 스펙이 바뀌는 경우.** `video-analyzer/api/<엔드포인트>/schemas.py`(요청 · 응답 모양)와 `views.py`를 고치고, 새 엔드포인트면 `app/main.py`에 router 를 추가한다. 그리고 **같은 작업에서** `video-api/domain/common/games/analyzer.py`의 호출을 맞춘다. analyzer 서버 코드를 고쳤으면 `docker compose restart analyzer` (자동으로 다시 읽지 않음).
 6. **직접 불러 보기.** `curl -s localhost:8002/<경로>` 와 화면에서 확인한다 (안 떠 있으면 local-up).
-7. **문서.** README · `CLAUDE.md` · PLAN 6장도 바뀐 내용에 맞춰 같이 고친다. 스펙 시트는 api 작업이 끝난 뒤 한 번에 고친다 (응답 예시·설명 칸, 목차 설명).
+7. **문서.** README · `CLAUDE.md`도 바뀐 내용에 맞춰 같이 고친다. 스펙 시트는 api 작업이 끝난 뒤 한 번에 고친다 (응답 예시·설명 칸, 목차 설명).
 
 ## 알아 둘 것
 
