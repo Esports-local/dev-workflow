@@ -23,7 +23,7 @@ PLUGIN = "esports-dev"
 PLUGIN_DIR = REPO / "plugins" / PLUGIN
 MAX_CHARS = 1024
 CASE_KEYS = {"id", "skill", "kind", "split", "repo", "prompt", "expect"}
-REPOS = {"esports-analyzer", "esports-api", "esports-ui"}
+REPOS = {"video-analyzer", "video-api", "video-ui"}
 
 errors: list[str] = []
 

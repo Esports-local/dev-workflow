@@ -1,4 +1,4 @@
-"""화면(esports-ui /skills/)에서 요청한 선택 평가를 맥에서 돌리는 실행기.
+"""화면(video-ui /skills/)에서 요청한 선택 평가를 맥에서 돌리는 실행기.
 
 api 는 Docker 안에 있어서 `claude` 를 실행할 수 없다 (로그인과 레포가 맥에 있다).
 dev.sh up 이 이 실행기를 백그라운드로 같이 켜고 down 이 끈다. 화면에서 "평가 실행 허용"을 켜야 요청을 가져간다. 이 실행기가 맥에서 api 에 대기 중인 평가 요청을 물어보고,
@@ -28,7 +28,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("ESPORTS_ROOT", HERE.parent.parent))  # esports 세 레포가 있는 폴더
-REPOS = ("esports-analyzer", "esports-api", "esports-ui")
+REPOS = ("video-analyzer", "video-api", "video-ui")
 PLUGIN = "esports-dev"
 ROUTE_HEAD = "## 스킬 먼저"
 PROGRESS = re.compile(r"^\[(\d+)/(\d+)\]")

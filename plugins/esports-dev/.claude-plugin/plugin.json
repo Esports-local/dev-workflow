@@ -1,8 +1,8 @@
 {
   "name": "esports-dev",
-  "version": "0.2.0",
-  "description": "esports 세 레포 개발 절차: 로컬 실행(local-up), 경기·영상 등록(import-game), 엔드포인트 추가·변경(add-endpoint)",
+  "version": "0.5.0",
+  "description": "video 세 레포(video-analyzer · video-api · video-ui) 개발 절차: 로컬 실행(local-up), LoL·드라마 영상 등록(import-game), 엔드포인트 추가·변경(add-endpoint), 분석 단계 추가(add-stage), 세 레포 테스트(run-tests), 결과 다시 묶기·DB 다시 저장(rebundle)",
   "author": {
-    "name": "Esports-local"
+    "name": "Video-local"
   }
 }

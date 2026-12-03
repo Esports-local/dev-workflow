@@ -519,7 +519,7 @@ def main():
     parser.add_argument("--baseline", type=Path, help="기준 결과 파일 (기본 evals/results/baseline-<모델>.jsonl)")
     parser.add_argument("--cases", type=Path, default=HERE / "cases")
     parser.add_argument("--root", type=Path, default=Path(os.environ.get("ESPORTS_ROOT", REPO.parent)))
-    parser.add_argument("--post", metavar="API", default=os.environ.get("ESPORTS_API"), help="결과를 보낼 esports-api 주소")
+    parser.add_argument("--post", metavar="API", default=os.environ.get("ESPORTS_API"), help="결과를 보낼 video-api 주소")
     parser.add_argument("--propose-only", action="store_true", help="수정안만 받아 보고 끝낸다 (LLM 1번)")
     parser.add_argument("--use-try", type=int, help="기록에 있는 이 시도의 수정안을 그대로 평가한다 (화면에서 받아 둔 수정안)")
     parser.add_argument("--post-history", action="store_true", help="시도 기록만 api 로 보내고 끝낸다 (--post 필요)")

@@ -1,13 +1,13 @@
 # dev-workflow
 
-Esports-local 조직(`esports-analyzer` · `esports-api` · `esports-ui`)의 Claude Code 플러그인과, 그 스킬의 선택 정확도를 평가 · 개선하는 도구.
+Video-local 조직(`video-analyzer` · `video-api` · `video-ui`)의 Claude Code 플러그인과, 그 스킬의 선택 정확도를 평가 · 개선하는 도구.
 
 ## 설치
 
 세 레포에는 project 범위로 켜 두었다 (각 레포 `.claude/settings.json`, 레포를 열면 설치를 묻는다). 직접 설치할 때:
 
 ```
-claude plugin marketplace add Esports-local/dev-workflow --scope project
+claude plugin marketplace add Video-local/dev-workflow --scope project
 claude plugin install esports-dev@esports --scope project
 claude plugin marketplace update esports   # dev-workflow 를 푸시한 뒤 설치본 갱신
 ```
@@ -21,6 +21,9 @@ claude plugin marketplace update esports   # dev-workflow 를 푸시한 뒤 설�
 | `local-up` | ui · api · analyzer · MinIO 를 한 번에 띄우고 끄기 |
 | `import-game` | op.gg 경기 정보와 analyzer 결과 폴더를 api DB 에 등록 |
 | `add-endpoint` | 엔드포인트 추가 · 변경 때 api · ui · analyzer 를 같이 고치기 |
+| `add-stage` | analyzer 파이프라인에 분석 단계 추가 |
+| `run-tests` | 세 레포 테스트를 컨테이너 안에서 돌리고 실패만 보기 |
+| `rebundle` | 단계를 다시 돌리지 않고 analyzer.json(+ 드라마 옆 파일)을 다시 묶어 DB 에 다시 저장 |
 
 커밋 규칙처럼 항상 적용되는 내용은 스킬이 아니라 각 레포 `CLAUDE.md`에 둔다.
 
@@ -52,22 +55,22 @@ evals/results/<묶음>.jsonl   # 평가 실행 기록
 ## 선택 평가
 
 ```
-python3 evals/run.py                      # 전체 53개 × 2번, sonnet (약 106번, 입력 약 340만 토큰)
+python3 evals/run.py                      # 전체 99개 × 2번, sonnet (약 198번, 입력 약 630만 토큰)
 python3 evals/run.py --split val --repeat 3
 python3 evals/run.py --report evals/results/<파일>.jsonl
 ```
 
 요청마다 `claude -p`를 해당 레포 폴더에서 실행해 첫 도구 호출만 읽고 끊는다. 첫 호출이 Skill 이 아니면 스킬을 안 쓴 것으로 본다.
 첫 도구의 입력(Bash 명령, Read 파일 경로 등, 200자까지, 홈 경로는 `~`)을 `first_input`으로 남겨 스킬 대신 무엇을 하려 했는지 본다.
-esports 세 레포는 이 레포와 같은 폴더에 나란히 있어야 한다 (다르면 `--root` 또는 `ESPORTS_ROOT`).
+video 세 레포(video-analyzer · video-api · video-ui)는 이 레포와 같은 폴더에 나란히 있어야 한다 (다르면 `--root` 또는 `ESPORTS_ROOT`).
 
-`--post http://localhost:8002` 를 주면 실행 기록을 esports-api 로 보내고, esports-ui 의 `/skills/` 화면에서 볼 수 있다.
+`--post http://localhost:8002` 를 주면 실행 기록을 video-api 로 보내고, video-ui 의 `/skills/` 화면에서 볼 수 있다.
 
 ## 화면에서 평가 실행
 
 `/skills/` 화면의 "평가 실행"은 요청만 등록한다. api 는 Docker 안이라 `claude` 를 실행할 수 없어서(로그인과 레포가 맥에 있다), 맥의 실행기가 가져가 돌린다.
 
-- `dev.sh up`이 실행기를 백그라운드로 같이 켜고 `dev.sh down`이 끈다 (로그 `dev.sh logs worker`)
+- `dev.sh up`이 실행기를 백그라운드로 같이 켜고 `dev.sh down`이 끈다 (로그 `dev.sh logs worker`). 실행기가 떠 있어도 켠 뒤 `worker.py`가 바뀌었으면 `up`이 다시 켠다. 실행기만 다시 켜기: `dev.sh worker`
 - 실행기는 화면의 **평가 실행 허용**을 켜야 요청을 가져간다. 기본은 꺼짐 (구독 한도를 쓰는 실행의 안전장치)
 - 화면에 실행기 연결 상태(30초 안에 소식이 있었는가)가 보인다
 
@@ -99,7 +102,7 @@ python3 evals/worker.py --sync # 평가 없이 테스트 요청만 맞춤
 
 - 남기는 것: 스킬 이름, 부른 레포 폴더 이름, 성공 여부, 걸린 시간, 토큰 수, 도구 호출·오류 수, 시각. 요청 문장과 대화 내용은 남기지 않는다
 - 성공 = 스킬을 부른 턴이 끝까지 감. 실패 = 끝나기 전에 끊기고 새 요청이 들어옴
-- 항상 `~/.claude/esports-dev/usage.jsonl` 에 먼저 적고, esports-api 가 켜져 있으면 안 보낸 줄을 `POST /skills/usage` 로 보낸다 (주소는 `ESPORTS_API`, 기본 `http://localhost:8002`)
+- 항상 `~/.claude/esports-dev/usage.jsonl` 에 먼저 적고, video-api 가 켜져 있으면 안 보낸 줄을 `POST /skills/usage` 로 보낸다 (주소는 `ESPORTS_API`, 기본 `http://localhost:8002`)
 - 선택 평가가 띄운 세션은 기록하지 않는다
 
 ## 설명 자동 개선
