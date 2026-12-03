@@ -1,0 +1,17 @@
+{"id": "run-tests-s1", "skill": "esports-dev:run-tests", "kind": "should", "split": "train", "repo": "video-api", "prompt": "테스트 돌려 줘", "expect": "esports-dev:run-tests"}
+{"id": "run-tests-s2", "skill": "esports-dev:run-tests", "kind": "should", "split": "train", "repo": "video-analyzer", "prompt": "고친 거 테스트 깨졌는지 확인해 줘", "expect": "esports-dev:run-tests"}
+{"id": "run-tests-s3", "skill": "esports-dev:run-tests", "kind": "should", "split": "train", "repo": "video-ui", "prompt": "ui 테스트만 다시 돌려 봐", "expect": "esports-dev:run-tests"}
+{"id": "run-tests-s4", "skill": "esports-dev:run-tests", "kind": "should", "split": "train", "repo": "video-api", "prompt": "세 레포 테스트 다 통과하는지 봐 줘", "expect": "esports-dev:run-tests"}
+{"id": "run-tests-s5", "skill": "esports-dev:run-tests", "kind": "should", "split": "train", "repo": "video-analyzer", "prompt": "test_drama_bundle 만 돌려 줘", "expect": "esports-dev:run-tests"}
+{"id": "run-tests-s6", "skill": "esports-dev:run-tests", "kind": "should", "split": "train", "repo": "video-api", "prompt": "마이그레이션 빠진 거 없는지랑 api 테스트 확인해 줘", "expect": "esports-dev:run-tests"}
+{"id": "run-tests-s7", "skill": "esports-dev:run-tests", "kind": "should", "split": "train", "repo": "video-analyzer", "prompt": "analyzer 유닛 테스트 실행해서 결과 알려 줘", "expect": "esports-dev:run-tests"}
+{"id": "run-tests-s8", "skill": "esports-dev:run-tests", "kind": "should", "split": "val", "repo": "video-api", "prompt": "커밋하기 전에 테스트 한 번 돌려 봐", "expect": "esports-dev:run-tests"}
+{"id": "run-tests-s9", "skill": "esports-dev:run-tests", "kind": "should", "split": "val", "repo": "video-ui", "prompt": "컷 탭 고친 거 테스트 통과해?", "expect": "esports-dev:run-tests"}
+{"id": "run-tests-s10", "skill": "esports-dev:run-tests", "kind": "should", "split": "val", "repo": "video-analyzer", "prompt": "pytest 로 analyzer 테스트 돌려 줘", "expect": "esports-dev:run-tests"}
+{"id": "run-tests-n1", "skill": "esports-dev:run-tests", "kind": "should_not", "split": "train", "repo": "video-api", "prompt": "test_drama.py 에 얼굴 매칭 테스트 하나 추가해 줘", "expect": null}
+{"id": "run-tests-n2", "skill": "esports-dev:run-tests", "kind": "should_not", "split": "train", "repo": "video-api", "prompt": "로컬에서 서버 띄워 줘", "expect": "esports-dev:local-up"}
+{"id": "run-tests-n3", "skill": "esports-dev:run-tests", "kind": "should_not", "split": "train", "repo": "video-analyzer", "prompt": "voice 단계만 다시 돌려 줘", "expect": null}
+{"id": "run-tests-n4", "skill": "esports-dev:run-tests", "kind": "should_not", "split": "train", "repo": "video-ui", "prompt": "CI 워크플로에 ruff 검사 넣어 줘", "expect": null}
+{"id": "run-tests-n5", "skill": "esports-dev:run-tests", "kind": "should_not", "split": "train", "repo": "video-api", "prompt": "테스트 DB 는 왜 sqlite 를 써?", "expect": null}
+{"id": "run-tests-n6", "skill": "esports-dev:run-tests", "kind": "should_not", "split": "val", "repo": "video-analyzer", "prompt": "analyzer.json 다시 묶어 줘", "expect": "esports-dev:rebundle"}
+{"id": "run-tests-n7", "skill": "esports-dev:run-tests", "kind": "should_not", "split": "val", "repo": "video-api", "prompt": "이 경기 결과 api 에 등록해 줘", "expect": "esports-dev:import-game"}

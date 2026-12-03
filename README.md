@@ -1,13 +1,13 @@
 # dev-workflow
 
-Esports-local 조직(`video-analyzer` · `video-api` · `video-ui`)의 Claude Code 플러그인과, 그 스킬의 선택 정확도를 평가 · 개선하는 도구.
+Video-local 조직(`video-analyzer` · `video-api` · `video-ui`)의 Claude Code 플러그인과, 그 스킬의 선택 정확도를 평가 · 개선하는 도구.
 
 ## 설치
 
 세 레포에는 project 범위로 켜 두었다 (각 레포 `.claude/settings.json`, 레포를 열면 설치를 묻는다). 직접 설치할 때:
 
 ```
-claude plugin marketplace add Esports-local/dev-workflow --scope project
+claude plugin marketplace add Video-local/dev-workflow --scope project
 claude plugin install esports-dev@esports --scope project
 claude plugin marketplace update esports   # dev-workflow 를 푸시한 뒤 설치본 갱신
 ```
@@ -21,6 +21,9 @@ claude plugin marketplace update esports   # dev-workflow 를 푸시한 뒤 설�
 | `local-up` | ui · api · analyzer · MinIO 를 한 번에 띄우고 끄기 |
 | `import-game` | op.gg 경기 정보와 analyzer 결과 폴더를 api DB 에 등록 |
 | `add-endpoint` | 엔드포인트 추가 · 변경 때 api · ui · analyzer 를 같이 고치기 |
+| `add-stage` | analyzer 파이프라인에 분석 단계 추가 |
+| `run-tests` | 세 레포 테스트를 컨테이너 안에서 돌리고 실패만 보기 |
+| `rebundle` | 단계를 다시 돌리지 않고 analyzer.json(+ 드라마 옆 파일)을 다시 묶어 DB 에 다시 저장 |
 
 커밋 규칙처럼 항상 적용되는 내용은 스킬이 아니라 각 레포 `CLAUDE.md`에 둔다.
 
@@ -52,7 +55,7 @@ evals/results/<묶음>.jsonl   # 평가 실행 기록
 ## 선택 평가
 
 ```
-python3 evals/run.py                      # 전체 53개 × 2번, sonnet (약 106번, 입력 약 340만 토큰)
+python3 evals/run.py                      # 전체 99개 × 2번, sonnet (약 198번, 입력 약 630만 토큰)
 python3 evals/run.py --split val --repeat 3
 python3 evals/run.py --report evals/results/<파일>.jsonl
 ```

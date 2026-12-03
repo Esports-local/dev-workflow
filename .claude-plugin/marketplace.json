@@ -1,16 +1,16 @@
 {
   "name": "esports",
   "owner": {
-    "name": "Esports-local"
+    "name": "Video-local"
   },
   "metadata": {
-    "description": "Esports-local(video-analyzer · video-api · video-ui) Claude Code 플러그인"
+    "description": "Video-local(video-analyzer · video-api · video-ui) Claude Code 플러그인"
   },
   "plugins": [
     {
       "name": "esports-dev",
       "source": "./plugins/esports-dev",
-      "description": "video 세 레포 개발 절차: 로컬 실행(local-up), LoL·드라마 영상 등록(import-game), 엔드포인트 추가·변경(add-endpoint), 분석 단계 추가(add-stage)"
+      "description": "video 세 레포 개발 절차: 로컬 실행(local-up), LoL·드라마 영상 등록(import-game), 엔드포인트 추가·변경(add-endpoint), 분석 단계 추가(add-stage), 테스트(run-tests), 결과 다시 묶기(rebundle)"
     }
   ]
 }

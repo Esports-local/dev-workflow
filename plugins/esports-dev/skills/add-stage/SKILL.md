@@ -5,7 +5,7 @@ description: video-analyzer 파이프라인에 분석 단계를 새로 만들거
 
 # add-stage — 파이프라인 단계 추가
 
-단계는 `run(video, work_dir, params)` 함수 하나를 가진 모듈이고, 결과를 `outputs/<영상명>/work/<단계>.json`에 남긴다. 분석이 끝나면(중간에 실패해도) 장르에 맞는 `outputs/<영상명>/analyzer.json`으로 묶이고, **api 는 analyzer.json 만 읽는다**. 기존 단계(`pipeline/audio/asr.py`, 드라마 `pipeline/drama/highlights.py`)를 먼저 읽고 같은 모양으로 만든다. 단계 모듈은 영역별 패키지(`audio/` 소리 · `screen/` 화면 · `game/` LoL 경기 이벤트·구간 · `shorts/` LoL 숏폼 후보 · `drama/` 드라마)에 둔다.
+단계는 `run(video, work_dir, params)` 함수 하나를 가진 모듈이고, 결과를 `outputs/<영상명>/work/<단계>.json`에 남긴다. 분석이 끝나면(중간에 실패해도) 장르에 맞는 `outputs/<영상명>/analyzer.json`(드라마는 옆 파일 show · faces · cuts · highlights · run.json 도)으로 묶이고, **api 는 이 결과 파일만 읽는다**. 기존 단계(`pipeline/audio/asr.py`, 드라마 `pipeline/drama/highlights.py`)를 먼저 읽고 같은 모양으로 만든다. 단계 모듈은 영역별 패키지(`audio/` 소리 · `screen/` 화면 · `game/` LoL 경기 이벤트·구간 · `shorts/` LoL 숏폼 후보 · `drama/` 드라마)에 둔다.
 
 ## 순서
 
@@ -25,7 +25,7 @@ description: video-analyzer 파이프라인에 분석 단계를 새로 만들거
    ```
    docker compose exec analyzer python -m pipeline /data/<영상 파일> --only <단계> --genre <lol|drama>
    ```
-6. **analyzer.json 에 넣기.** api 가 쓸 결과는 그 장르 묶음(`pipeline/game/bundle.py` · `pipeline/drama/bundle.py`)에서 헤더나 장면 트리에 넣고, 그 장르 `SCHEMA_VERSION` 뒷자리를 올린다. 단계 목록(`header.stages`)·실패(`header.stages_failed`)는 `pipeline/bundle_parts.py`가 장르 단계 목록으로 알아서 채운다. 묶음 테스트(`tests/test_bundle.py` · `tests/test_drama_bundle.py`)와 `docs/examples/*/analyzer.json`도 맞춘다.
+6. **analyzer.json 에 넣기.** api 가 쓸 결과는 그 장르 묶음(`pipeline/game/bundle.py` · `pipeline/drama/bundle.py`)에서 장면 트리(컷 · 대사 칸)에 넣고(드라마 header 는 영상 · 작품 정보 · 필드 설명서만, 본문이 아닌 결과는 옆 파일), 그 장르 `SCHEMA_VERSION` 뒷자리를 올린다. 단계 목록(`header.stages`)·실패(`header.stages_failed`)는 `pipeline/bundle_parts.py`가 장르 단계 목록으로 알아서 채운다. 묶음 테스트(`tests/test_bundle.py` · `tests/test_drama_bundle.py`)와 `docs/examples/*/analyzer.json`도 맞춘다.
 7. **api 에 잇기 (`video-api`).** 저장은 따로 할 일이 없다 (analyzer.json 통째로 `Video.results`). 결과를 응답으로 주려면 `domain/common/bundle.py`로 꺼내는 엔드포인트를 add-endpoint 로 만든다.
 8. **ui 에 잇기 (`video-ui`).** `web/views.py`의 `STAGE_LABELS`(단계 한글 이름) · `STAGE_NOTES`(진행 화면 설명) · `RUN_STAGE_LABELS`(다시 실행 칸), 장르마다 이름이 다르면 `GENRE_STAGE_LABELS` 등. 단계 결과가 있어야 보이는 탭이면 `GAME_TABS`.
 9. **문서.** analyzer `README.md` 단계 표 · `CLAUDE.md` 구조, api · ui `CLAUDE.md`, 스펙 시트(api 작업이 끝난 뒤 한 번에: 2번 단계 이름, `genres` 탭).
