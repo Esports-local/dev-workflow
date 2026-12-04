@@ -106,7 +106,10 @@ def run_job(api: str, job: dict) -> None:
     error = ""
     try:
         if kind == "eval":
-            error = run_eval(api, job, HERE / "results" / f"{job['batch']}.jsonl", job.get("case_ids") or [], job["skills"])
+            out = HERE / "results" / f"{job['batch']}.jsonl"
+            if out.stem.startswith(("baseline-", "after-")):  # 고정 결과에는 덧붙이지 않는다 (run.py is_frozen)
+                out = HERE / "results" / f"current-{job['model']}.jsonl"
+            error = run_eval(api, job, out, job.get("case_ids") or [], job["skills"])
         elif kind == "apply_line":
             add_route_line(p["repo"], p["line"])
             out = HERE / "results" / f"recheck-{job['model']}.jsonl"
