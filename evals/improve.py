@@ -17,6 +17,7 @@
 
 - 수정안을 만들 때는 개선용(train) 요청만 보여 준다. 검증용(val) 요청 문장은 보여 주지 않는다
 - 기준 결과(--baseline, 기본 evals/results/baseline-<모델>.jsonl)에 없는 실행은 먼저 지금 설명으로 돌려 채운다
+  (기준 파일은 그대로 두고 current-<모델>.jsonl 에 쓴다)
 - 시도 기록: evals/history/<스킬>/log.jsonl, 시도별 평가 기록: evals/history/<스킬>/try<N>.jsonl
 - 채택된 수정안의 평가 기록은 evals/results/after-1-<모델>.jsonl 에도 쌓는다 (화면의 "수정 후 1차")
 - LLM 은 API 키 없이 `claude -p` 로 부른다 (구독 한도)
@@ -87,12 +88,20 @@ def load_rows(path: Path) -> list[dict]:
 
 
 def ensure_runs(cases: list[dict], repeat: int, path: Path, plugin_dir: Path, args) -> list[dict]:
-    """cases 를 요청마다 repeat 번까지 채워 돌리고(이미 path 에 있는 실행은 건너뜀) 그 실행 기록을 돌려준다.
+    """cases 를 요청마다 repeat 번까지 채워 돌리고(이미 있는 실행은 건너뜀) 그 실행 기록을 돌려준다.
+
+    path 가 고정 결과(baseline-*, after-*)면 빠진 실행은 path 가 아니라 current-<모델>.jsonl 에 쓰고, 읽을 때 둘을 합친다.
+    (11-25 에 기준 파일에 지금 설명으로 돈 실행이 붙어 '처음' 점수가 섞였다)
 
     Raises:
-        LimitHit: 사용 한도에 걸림. 그때까지의 기록은 path 에 남는다.
+        LimitHit: 사용 한도에 걸림. 그때까지의 기록은 쓰는 파일에 남는다.
     """
     rows = load_rows(path)
+    if evalrun.is_frozen(path):
+        extra = evalrun.current_path(args.model)
+        seen = {(r["id"], r["run"]) for r in rows}
+        rows += [r for r in load_rows(extra) if (r["id"], r["run"]) not in seen]
+        path = extra
     done = {(r["id"], r["run"]) for r in rows}
     jobs = [(c, n) for n in range(1, repeat + 1) for c in cases if (c["id"], n) not in done]
     path.parent.mkdir(parents=True, exist_ok=True)

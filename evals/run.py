@@ -154,6 +154,19 @@ def post_rows(api: str, batch: str, rows: list[dict]) -> str | None:
     return failed
 
 
+FROZEN_PREFIXES = ("baseline-", "after-")  # 기준·채택 결과: 그때 설명으로 잰 기록이라 나중 실행을 덧붙이지 않는다
+
+
+def is_frozen(path: Path) -> bool:
+    """고정 결과 파일인가 (baseline-*, after-*). 여기에 새 실행을 붙이면 '처음' 점수에 나중 실행이 섞인다 (11-25 사례)."""
+    return path.stem.startswith(FROZEN_PREFIXES)
+
+
+def current_path(model: str) -> Path:
+    """고정 결과에 없는 실행을 지금 설명으로 채울 때 쓰는 파일."""
+    return HERE / "results" / f"current-{model}.jsonl"
+
+
 def judge(expect: str | None, got: str | None) -> str:
     """실행 한 번을 판정한다.
 
@@ -205,10 +218,12 @@ def report(rows: list[dict]) -> str:
     lines.append("")
     lines.append(f"{'스킬':<28}{'정밀도':>8}{'재현율':>8}{'골라야 함':>10}{'고름':>6}")
     for skill in skills:
-        should = [r for r in rows if r["expect"] == skill]
+        should = [r for r in rows if r["skill"] == skill and r["kind"] == "should"]  # 그 스킬 요청 파일의 '써야 함' 요청
         picked = [r for r in rows if r["got"] == skill]
         hit = sum(1 for r in should if r["got"] == skill)
-        precision = f"{hit / len(picked):.0%}" if picked else "-"
+        # 정밀도는 고른 것 중 맞은 것: 다른 스킬 파일의 요청이라도 정답이 이 스킬이면 맞게 고른 것 (12-04 코드 리뷰)
+        right = sum(1 for r in picked if r["expect"] == skill)
+        precision = f"{right / len(picked):.0%}" if picked else "-"
         recall = f"{hit / len(should):.0%}" if should else "-"
         lines.append(f"{skill:<28}{precision:>10}{recall:>10}{len(should):>12}{len(picked):>8}")
 
@@ -255,19 +270,28 @@ def main():
     parser.add_argument("--post", metavar="API", default=os.environ.get("ESPORTS_API"),
                         help="video-api 주소 (예: http://localhost:8002). 주면 실행 기록을 보낸다")
     parser.add_argument("--resume", type=Path, help="이 결과 파일에서 실패했거나 안 돈 실행만 이어서 돌린다")
+    parser.add_argument("--force", action="store_true",
+                        help="고정 결과 파일(baseline-*, after-*)에도 --resume 으로 덧붙인다 (보통은 쓰지 않는다)")
+    parser.add_argument("--rejudge", action="store_true",
+                        help="--report 를 지금 테스트 요청의 정답으로 다시 판정해 집계한다 (기본은 실행 당시 판정)")
     parser.add_argument("--replace", action="store_true",
                         help="--resume 파일에서 이번에 돌릴 요청의 옛 실행을 지우고 새로 잰다 (고친 뒤 다시 재기)")
     args = parser.parse_args()
 
     if args.report:
         rows = [json.loads(x) for x in args.report.read_text(encoding="utf-8").splitlines() if x.strip()]
-        rows = rejudge(rows, load_cases(args.cases, None, None))
-        if args.post:
+        if args.post:  # api 에는 실행 당시 기록 그대로 보낸다 (api 가 당시 판정과 지금 판정을 따로 둔다)
             failed = post_rows(args.post, args.report.stem, rows)
             print(f"api 전송 실패: {failed}" if failed else f"api 로 {len(rows)}줄 보냄 (묶음 {args.report.stem})",
                   file=sys.stderr)
+        if args.rejudge:
+            rows = rejudge(rows, load_cases(args.cases, None, None))
         print(report(rows))
         return
+
+    if args.resume and is_frozen(args.resume) and not args.force:
+        sys.exit(f"{args.resume.name} 는 고정 결과입니다. 새 실행은 {current_path(args.model)} 처럼 다른 파일에 쓰세요 "
+                 "(정말 덧붙이려면 --force)")
 
     cases = load_cases(args.cases, args.skill, args.split)
     if args.case:
@@ -319,7 +343,6 @@ def main():
             mark = "실패 " + row["error"] if row["error"] else row["verdict"]
             print(f"[{i}/{len(jobs)}] {row['id']} #{row['run']}: {mark} ({row['got'] or row['first_tool']})",
                   file=sys.stderr)
-    rows = rejudge(rows, load_cases(args.cases, None, None))  # 이어서 돌린 옛 줄도 지금 정답으로
     if args.post and rows:  # 같은 실행을 다시 보내도 api 가 덮어쓰므로, 중간에 빠진 줄까지 한 번에 맞춘다
         failed = post_rows(args.post, out.stem, rows)
         if failed:
