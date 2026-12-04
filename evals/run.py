@@ -221,7 +221,9 @@ def report(rows: list[dict]) -> str:
         should = [r for r in rows if r["skill"] == skill and r["kind"] == "should"]  # 그 스킬 요청 파일의 '써야 함' 요청
         picked = [r for r in rows if r["got"] == skill]
         hit = sum(1 for r in should if r["got"] == skill)
-        precision = f"{hit / len(picked):.0%}" if picked else "-"
+        # 정밀도는 고른 것 중 맞은 것: 다른 스킬 파일의 요청이라도 정답이 이 스킬이면 맞게 고른 것 (12-04 코드 리뷰)
+        right = sum(1 for r in picked if r["expect"] == skill)
+        precision = f"{right / len(picked):.0%}" if picked else "-"
         recall = f"{hit / len(should):.0%}" if should else "-"
         lines.append(f"{skill:<28}{precision:>10}{recall:>10}{len(should):>12}{len(picked):>8}")
 
